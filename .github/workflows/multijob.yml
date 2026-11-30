@@ -10,13 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: First Job
-        run: echo "I am job-1"
+        run: echo "I am the job-1"
 
   job2:
     runs-on: ubuntu-latest
     steps:
       - name: Second Job
-        run: echo "I am job-2"
+        run: echo "I am the job-2"
 
   job3:
     needs: job1
