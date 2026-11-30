@@ -1,8 +1,17 @@
-name: hello-world
-on: push
+name: github action learning
+on: 
+  push:
+    branches:
+    - main
 jobs:
-  my-job:
+  hellojobname:
     runs-on: ubuntu-latest
     steps:
-      - name: my-step
+      - name: welcome
         run: echo "Hello World!"
+      - name: Print Date
+        run: date
+      - name: Print current branch
+        run: echo "Branch is $GITHUB_REF_NAME"
+      - name: Print repository
+        run: echo "Repo is $GITHUB_REPOSITORY"
