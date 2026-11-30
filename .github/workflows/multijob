@@ -1,0 +1,19 @@
+name: multi job demo
+on: workflow_dispatch
+jobs:
+  job1:
+  runs-on: ubuntu-latest
+    steps:
+      - name: First Job
+        run: echo "I an job-1"
+  job2:
+  runs-on: ubuntu-latest
+    steps:
+      - name: second Job
+        run: echo "I an job-2"
+  job3:
+  needs:job1
+  runs-on: ubuntu-latest
+    steps:
+      - name: Third Job
+        run: echo "I an job-3"
