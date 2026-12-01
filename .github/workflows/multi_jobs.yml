@@ -1,0 +1,26 @@
+name: multi job demo
+
+on:
+  push:
+    branches:
+      -main
+
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: First Job
+        run: echo "I am the job-1"
+
+  job2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Second Job
+        run: echo "I am the job-2"
+
+  job3:
+    needs: job1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Third Job
+        run: echo "I am job-3"
